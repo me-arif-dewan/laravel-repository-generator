@@ -1,0 +1,78 @@
+{
+    "name": "me-arif-dewan/laravel-repository-generator",
+    "description": "Introduces a new Artisan command to generate repository classes with support for: - Multiple interface implementation with automatic method stub generation. - Single class extension with validation. - Model dependency injection via constructor. - Automatic service provider binding registration. - Pipeline pattern for clean, maintainable code structure.",
+    "keywords": [
+        "Md. Arif Dewan",
+        "laravel",
+        "repository",
+        "repository-pattern",
+        "generator",
+        "artisan",
+        "command",
+        "design-patterns",
+        "laravel-repository-generator"
+    ],
+    "homepage": "https://github.com/me-arif-dewan/laravel-repository-generator",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Md. Arif Dewan",
+            "email": "cseknowledge@gmail.com",
+            "role": "Developer"
+        }
+    ],
+    "require": {
+        "php": "^8.1|^8.2|^8.3",
+        "spatie/laravel-package-tools": "^1.14|^1.16",
+        "illuminate/contracts": "^10.0|^11.0|^12.0",
+        "illuminate/console": "^10.0|^11.0|^12.0",
+        "illuminate/filesystem": "^10.0|^11.0|^12.0",
+        "illuminate/pipeline": "^10.0|^11.0|^12.0",
+        "illuminate/support": "^10.0|^11.0|^12.0"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^8.0|^9.0",
+        "pestphp/pest": "^2.0",
+        "pestphp/pest-plugin-laravel": "^2.0",
+        "laravel/pint": "^1.0",
+        "phpstan/phpstan": "^1.10",
+        "rector/rector": "^0.18|^1.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "MeArifDewan\\RepositoryGenerator\\": "src/",
+            "MeArifDewan\\RepositoryGenerator\\Database\\Factories\\": "database/factories/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "MeArifDewan\\RepositoryGenerator\\Tests\\": "tests/",
+            "Workbench\\App\\": "workbench/app/"
+        }
+    },
+    "scripts": {
+        "post-autoload-dump": "@composer run prepare",
+        "prepare": "@php vendor/bin/testbench package:discover --ansi",
+        "analyse": "vendor/bin/phpstan analyse",
+        "test": "vendor/bin/pest",
+        "test-coverage": "vendor/bin/pest --coverage",
+        "format": "vendor/bin/pint",
+        "format:check": "vendor/bin/pint --test"
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true,
+            "phpstan/extension-installer": true
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "MeArifDewan\\RepositoryGenerator\\RepositoryGeneratorServiceProvider"
+            ]
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}

@@ -1,0 +1,30 @@
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
+
+echo "📋 Validating commit message..."
+
+# Get commit message
+commit_msg=$(cat "$1")
+
+# Check if message follows conventional commits
+if ! echo "$commit_msg" | grep -qE "^(feat|fix|docs|style|refactor|test|chore|perf|ci|build|revert)(\(.+\))?: .{1,}"; then
+    echo "❌ Invalid commit message format!"
+    echo ""
+    echo "Commit message should follow Conventional Commits:"
+    echo "  feat: add new feature"
+    echo "  fix: bug fix"
+    echo "  docs: documentation changes"
+    echo "  style: formatting changes"
+    echo "  refactor: code refactoring"
+    echo "  test: add or update tests"
+    echo "  chore: maintenance tasks"
+    echo ""
+    echo "Examples:"
+    echo "  feat: add model injection support"
+    echo "  fix: resolve namespace issue"
+    echo "  docs: update README with examples"
+    exit 1
+fi
+
+echo "✅ Commit message validated!"
+exit 0
