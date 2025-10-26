@@ -24,7 +24,12 @@ All notable changes to `laravel-repository-generator` will be documented in this
 - GitHub Actions CI/CD
 - Husky pre-commit hooks
 
+
 ````
+## v1.0.1 - 2025-10-26
+
+Update the README.md
+
 ## v1.0.0 - 2025-10-26
 
 - Multiple interface implementation with automatic method stub generation.
