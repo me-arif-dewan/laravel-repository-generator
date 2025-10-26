@@ -232,7 +232,7 @@ src/
 ├── Exceptions/        → Custom exceptions
 ├── Enums/             → Enumerations
 └── Concerns/          → Reusable traits
-
+```
 ## Contributing
 
 Please see [CONTRIBUTING](CONTRIBUTING.md) for details.
