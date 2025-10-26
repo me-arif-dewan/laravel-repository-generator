@@ -1,6 +1,7 @@
 ### CHANGELOG.md
 
 #### File: `CHANGELOG.md`
+
 ````markdown
 # Changelog
 
@@ -22,3 +23,13 @@ All notable changes to `laravel-repository-generator` will be documented in this
 - Full test coverage
 - GitHub Actions CI/CD
 - Husky pre-commit hooks
+
+````
+## v1.0.0 - 2025-10-26
+
+- Multiple interface implementation with automatic method stub generation.
+- Single class extension with validation. Model dependency injection via constructor.
+- Automatic service provider binding registration.
+- Pipeline pattern for clean, maintainable code structure.
+
+**Full Changelog**: https://github.com/me-arif-dewan/laravel-repository-generator/commits/v1.0.0
